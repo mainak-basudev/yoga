@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ananya Bose — Yoga Kolkata</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --clay:    #c4956a;
+      --sand:    #f0e6d6;
+      --bark:    #3b2a1a;
+      --moss:    #6b7c5e;
+      --ivory:   #faf7f2;
+      --smoke:   #8a8078;
+      --accent:  #a05c3b;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--ivory);
+      color: var(--bark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.4rem 4rem;
+      background: rgba(250,247,242,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(196,149,106,0.18);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 400;
+      letter-spacing: 0.04em; color: var(--bark);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.72rem; font-weight: 300; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--smoke);
+      text-decoration: none; transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--clay); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+      overflow: hidden;
+    }
+    .hero-text {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 6rem 4rem 6rem 6rem;
+      animation: fadeUp 1.2s ease both;
+    }
+    .hero-eyebrow {
+      font-size: 0.68rem; font-weight: 300; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--clay);
+      margin-bottom: 1.6rem;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 5.5vw, 5.2rem);
+      font-weight: 300; line-height: 1.1;
+      color: var(--bark); margin-bottom: 1.6rem;
+    }
+    .hero-title em { font-style: italic; color: var(--clay); }
+    .hero-desc {
+      font-size: 0.92rem; font-weight: 300; line-height: 1.85;
+      color: var(--smoke); max-width: 380px; margin-bottom: 2.8rem;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 0.9rem;
+      background: var(--bark); color: var(--sand);
+      padding: 1rem 2.2rem;
+      font-size: 0.72rem; font-weight: 300; letter-spacing: 0.2em;
+      text-transform: uppercase; text-decoration: none;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .hero-cta:hover { background: var(--accent); transform: translateX(4px); }
+    .hero-cta-arrow { font-size: 1rem; }
+
+    .hero-visual {
+      position: relative; overflow: hidden;
+      background: var(--sand);
+      animation: fadeIn 1.5s ease both 0.3s;
+    }
+    .hero-visual::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 30%, rgba(196,149,106,0.25) 0%, transparent 60%),
+        radial-gradient(ellipse at 30% 80%, rgba(107,124,94,0.15) 0%, transparent 55%);
+    }
+    .hero-svg-wrap {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    /* Decorative botanical/figure illustration */
+    .hero-figure {
+      width: 75%; max-width: 420px;
+      opacity: 0.9;
+    }
+    .lotus-ornament {
+      position: absolute; bottom: 2rem; right: 2.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.65rem; font-weight: 300; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--clay);
+      writing-mode: vertical-rl;
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 7rem 6rem; }
+    .section-label {
+      font-size: 0.65rem; font-weight: 300; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--clay);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300; line-height: 1.2;
+      color: var(--bark); margin-bottom: 1.6rem;
+    }
+    .divider {
+      width: 48px; height: 1px;
+      background: var(--clay); margin-bottom: 2.6rem;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--sand);
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: 6rem; align-items: center;
+      padding: 7rem 6rem;
+    }
+    .about-left { position: relative; }
+    .about-frame {
+      width: 100%; aspect-ratio: 3/4;
+      background: linear-gradient(145deg, #d4b896 0%, #bfa07a 100%);
+      position: relative; overflow: hidden;
+    }
+    .about-frame-inner {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .about-badge {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      width: 120px; height: 120px;
+      background: var(--bark);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.2rem;
+    }
+    .about-badge-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; font-weight: 300; color: var(--sand);
+      line-height: 1;
+    }
+    .about-badge-text {
+      font-size: 0.55rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--clay);
+    }
+    .about-text p {
+      font-size: 0.92rem; font-weight: 300; line-height: 1.9;
+      color: var(--smoke); margin-bottom: 1.2rem;
+    }
+    .about-credentials {
+      display: flex; gap: 2rem; margin-top: 2rem;
+    }
+    .cred {
+      border-left: 2px solid var(--clay); padding-left: 1rem;
+    }
+    .cred-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 300; color: var(--bark);
+    }
+    .cred-label {
+      font-size: 0.62rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--smoke);
+    }
+
+    /* ── OFFERINGS ── */
+    #offerings { background: var(--ivory); }
+    .offerings-header { max-width: 520px; margin-bottom: 4rem; }
+    .cards {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .card {
+      background: var(--sand);
+      padding: 2.8rem 2.2rem;
+      position: relative; overflow: hidden;
+      transition: transform 0.4s, box-shadow 0.4s;
+      cursor: default;
+    }
+    .card::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px; background: var(--clay);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(59,42,26,0.1); }
+    .card:hover::before { transform: scaleX(1); }
+    .card-icon {
+      width: 48px; height: 48px; margin-bottom: 1.6rem;
+      color: var(--clay);
+    }
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 400;
+      color: var(--bark); margin-bottom: 0.8rem;
+    }
+    .card-desc {
+      font-size: 0.85rem; font-weight: 300;
+      line-height: 1.8; color: var(--smoke);
+      margin-bottom: 1.4rem;
+    }
+    .card-tag {
+      font-size: 0.6rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--clay);
+    }
+
+    /* ── SCHEDULE ── */
+    #schedule {
+      background: var(--bark); color: var(--sand);
+      padding: 7rem 6rem;
+    }
+    #schedule .section-title { color: var(--sand); }
+    #schedule .section-label { color: var(--clay); }
+    #schedule .divider { background: var(--clay); }
+    .schedule-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+      background: rgba(196,149,106,0.2);
+      margin-top: 1rem;
+    }
+    .schedule-row {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 0; padding: 1.4rem 2rem;
+      background: var(--bark);
+      border-bottom: 1px solid rgba(196,149,106,0.12);
+      transition: background 0.3s;
+    }
+    .schedule-row:nth-child(even) { background: rgba(196,149,106,0.05); }
+    .schedule-row:hover { background: rgba(196,149,106,0.12); }
+    .s-day {
+      font-size: 0.65rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--clay);
+    }
+    .s-class {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; color: var(--sand);
+    }
+    .s-time {
+      font-size: 0.8rem; font-weight: 200; color: var(--smoke);
+      text-align: right;
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--sand); }
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+      margin-top: 3rem;
+    }
+    .tcard {
+      background: var(--ivory);
+      padding: 2.4rem;
+      position: relative;
+    }
+    .tcard::before {
+      content: '\201C';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem; font-weight: 300; color: var(--clay);
+      position: absolute; top: 0.6rem; left: 1.4rem;
+      line-height: 1; opacity: 0.4;
+    }
+    .tcard-text {
+      font-size: 0.9rem; font-weight: 300; line-height: 1.85;
+      color: var(--smoke); margin-bottom: 1.4rem; padding-top: 1.4rem;
+    }
+    .tcard-author {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; color: var(--bark);
+    }
+    .tcard-loc {
+      font-size: 0.62rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--clay);
+      margin-top: 0.2rem;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--ivory);
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: start;
+      padding: 7rem 6rem;
+    }
+    .contact-info p {
+      font-size: 0.9rem; font-weight: 300; line-height: 1.85;
+      color: var(--smoke); margin-bottom: 2rem;
+    }
+    .contact-details { list-style: none; margin-bottom: 2rem; }
+    .contact-details li {
+      display: flex; gap: 1rem; align-items: flex-start;
+      font-size: 0.85rem; font-weight: 300; color: var(--smoke);
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(196,149,106,0.2);
+    }
+    .contact-details li strong {
+      font-weight: 400; color: var(--bark);
+      min-width: 70px;
+      font-size: 0.7rem; letter-spacing: 0.12em;
+      text-transform: uppercase; padding-top: 0.1rem;
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group label {
+      font-size: 0.62rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--clay);
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: var(--sand);
+      border: 1px solid rgba(196,149,106,0.3);
+      padding: 0.9rem 1.1rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.85rem; font-weight: 300; color: var(--bark);
+      outline: none; resize: none;
+      transition: border-color 0.3s;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--clay); }
+    .form-group textarea { min-height: 110px; }
+    .form-submit {
+      background: var(--bark); color: var(--sand);
+      border: none; padding: 1.1rem 2.4rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem; font-weight: 300; letter-spacing: 0.2em;
+      text-transform: uppercase; cursor: pointer;
+      transition: background 0.3s; align-self: flex-start;
+    }
+    .form-submit:hover { background: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bark); color: var(--smoke);
+      padding: 3rem 6rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; color: var(--sand); letter-spacing: 0.05em;
+    }
+    .footer-copy {
+      font-size: 0.68rem; font-weight: 300; letter-spacing: 0.1em;
+      margin-top: 0.3rem; color: var(--smoke);
+    }
+    .footer-links { display: flex; gap: 2rem; list-style: none; }
+    .footer-links a {
+      font-size: 0.68rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--smoke);
+      text-decoration: none; transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--clay); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 2rem; }
+      .nav-links { gap: 1.5rem; }
+      #hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-text { padding: 5rem 2rem 3rem; }
+      .hero-visual { min-height: 50vh; }
+      #about { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+      section { padding: 5rem 2rem; }
+      .cards { grid-template-columns: 1fr; }
+      #schedule { padding: 5rem 2rem; }
+      .schedule-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      #contact { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+      footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2.5rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Ananya Bose</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#offerings">Offerings</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+    <li><a href="#contact">Connect</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Certified Yoga Instructor · Kolkata</p>
+    <h1 class="hero-title">
+      Find your<br><em>stillness</em><br>within the city
+    </h1>
+    <p class="hero-desc">
+      Traditional hatha and pranayama rooted in the ancient lineages of Bengal — 
+      offered with care in the heart of Kolkata.
+    </p>
+    <a href="#contact" class="hero-cta">Begin your practice <span class="hero-cta-arrow">→</span></a>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-svg-wrap">
+      <!-- Decorative yoga figure SVG illustration -->
+      <svg class="hero-figure" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Background circle -->
+        <circle cx="200" cy="250" r="190" stroke="#c4956a" stroke-width="0.5" opacity="0.3"/>
+        <circle cx="200" cy="250" r="150" stroke="#c4956a" stroke-width="0.5" opacity="0.2"/>
+        <!-- Lotus petals -->
+        <ellipse cx="200" cy="400" rx="30" ry="55" fill="#c4956a" opacity="0.15" transform="rotate(0 200 400)"/>
+        <ellipse cx="200" cy="400" rx="30" ry="55" fill="#c4956a" opacity="0.15" transform="rotate(45 200 400)"/>
+        <ellipse cx="200" cy="400" rx="30" ry="55" fill="#c4956a" opacity="0.15" transform="rotate(90 200 400)"/>
+        <ellipse cx="200" cy="400" rx="30" ry="55" fill="#c4956a" opacity="0.15" transform="rotate(135 200 400)"/>
+        <ellipse cx="200" cy="400" rx="30" ry="55" fill="#c4956a" opacity="0.12" transform="rotate(22.5 200 400)"/>
+        <ellipse cx="200" cy="400" rx="30" ry="55" fill="#c4956a" opacity="0.12" transform="rotate(67.5 200 400)"/>
+        <ellipse cx="200" cy="400" rx="30" ry="55" fill="#c4956a" opacity="0.12" transform="rotate(112.5 200 400)"/>
+        <ellipse cx="200" cy="400" rx="30" ry="55" fill="#c4956a" opacity="0.12" transform="rotate(157.5 200 400)"/>
+        <!-- Seated figure (simplified, elegant) -->
+        <!-- Body -->
+        <ellipse cx="200" cy="310" rx="55" ry="65" fill="#8a8078" opacity="0.18"/>
+        <!-- Head -->
+        <circle cx="200" cy="190" r="38" fill="#8a8078" opacity="0.22"/>
+        <!-- Arms extended (meditation mudra) -->
+        <path d="M148 285 Q110 310 90 295" stroke="#8a8078" stroke-width="14" stroke-linecap="round" opacity="0.2" fill="none"/>
+        <path d="M252 285 Q290 310 310 295" stroke="#8a8078" stroke-width="14" stroke-linecap="round" opacity="0.2" fill="none"/>
+        <!-- Legs (lotus) -->
+        <path d="M145 345 Q130 380 155 390 Q175 395 200 388" stroke="#8a8078" stroke-width="12" stroke-linecap="round" opacity="0.18" fill="none"/>
+        <path d="M255 345 Q270 380 245 390 Q225 395 200 388" stroke="#8a8078" stroke-width="12" stroke-linecap="round" opacity="0.18" fill="none"/>
+        <!-- Om symbol -->
+        <text x="200" y="262" text-anchor="middle" font-family="serif" font-size="52" fill="#c4956a" opacity="0.5">ॐ</text>
+        <!-- Decorative dots -->
+        <circle cx="200" cy="75" r="4" fill="#c4956a" opacity="0.4"/>
+        <circle cx="200" cy="90" r="2" fill="#c4956a" opacity="0.3"/>
+        <circle cx="90" cy="180" r="3" fill="#6b7c5e" opacity="0.3"/>
+        <circle cx="310" cy="180" r="3" fill="#6b7c5e" opacity="0.3"/>
+        <!-- Botanical lines -->
+        <path d="M60 450 Q80 420 100 430 Q120 440 110 410" stroke="#6b7c5e" stroke-width="1.5" fill="none" opacity="0.35"/>
+        <path d="M340 450 Q320 420 300 430 Q280 440 290 410" stroke="#6b7c5e" stroke-width="1.5" fill="none" opacity="0.35"/>
+        <path d="M75 430 Q90 415 95 420" stroke="#6b7c5e" stroke-width="1" fill="none" opacity="0.3"/>
+        <path d="M325 430 Q310 415 305 420" stroke="#6b7c5e" stroke-width="1" fill="none" opacity="0.3"/>
+      </svg>
+    </div>
+    <span class="lotus-ornament">Kolkata · West Bengal</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left reveal">
+    <div class="about-frame">
+      <div class="about-frame-inner">
+        <svg viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg" width="80%">
+          <!-- Stylised portrait placeholder with botanical elements -->
+          <rect width="300" height="400" fill="url(#grad1)"/>
+          <defs>
+            <linearGradient id="grad1" x1="0" y1="0" x2="300" y2="400" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#d4b896"/>
+              <stop offset="100%" stop-color="#bfa07a"/>
+            </linearGradient>
+          </defs>
+          <!-- Silhouette -->
+          <ellipse cx="150" cy="135" rx="52" ry="58" fill="#8a7060" opacity="0.5"/>
+          <path d="M88 280 Q88 200 150 195 Q212 200 212 280 L212 400 L88 400 Z" fill="#8a7060" opacity="0.4"/>
+          <!-- Flower -->
+          <circle cx="150" cy="330" r="5" fill="#c4956a" opacity="0.6"/>
+          <ellipse cx="150" cy="315" rx="6" ry="12" fill="#c4956a" opacity="0.35"/>
+          <ellipse cx="150" cy="315" rx="6" ry="12" fill="#c4956a" opacity="0.35" transform="rotate(60 150 330)"/>
+          <ellipse cx="150" cy="315" rx="6" ry="12" fill="#c4956a" opacity="0.35" transform="rotate(120 150 330)"/>
+          <!-- Name text -->
+          <text x="150" y="370" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#faf7f2" opacity="0.7" letter-spacing="3">ANANYA</text>
+        </svg>
+      </div>
+      <div class="about-badge">
+        <span class="about-badge-num">12</span>
+        <span class="about-badge-text">Years of<br>Practice</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-text reveal">
+    <p class="section-label">About</p>
+    <h2 class="section-title">Rooted in tradition,<br>present in practice</h2>
+    <div class="divider"></div>
+    <p>
+      I am Ananya Bose — a certified yoga instructor based in South Kolkata. 
+      Trained under the guidance of masters in Mysore and Rishikesh, I bring the 
+      classical depth of Hatha, Yin, and Pranayama to students right here in our city.
+    </p>
+    <p>
+      My classes are intimate spaces — unhurried and thoughtful. Whether you are 
+      stepping onto the mat for the first time or deepening a longstanding practice, 
+      you are welcome here. I teach in English and Bengali.
+    </p>
+    <div class="about-credentials">
+      <div class="cred">
+        <div class="cred-val">200+</div>
+        <div class="cred-label">RYT Hours</div>
+      </div>
+      <div class="cred">
+        <div class="cred-val">350+</div>
+        <div class="cred-label">Students Taught</div>
+      </div>
+      <div class="cred">
+        <div class="cred-val">8+</div>
+        <div class="cred-label">Years Teaching</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERINGS -->
+<section id="offerings">
+  <div class="offerings-header reveal">
+    <p class="section-label">Offerings</p>
+    <h2 class="section-title">Classes for every body, every stage</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="cards">
+    <div class="card reveal">
+      <svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+        <circle cx="24" cy="10" r="5"/>
+        <path d="M12 28 Q18 18 24 20 Q30 18 36 28"/>
+        <path d="M8 38 Q16 30 24 32 Q32 30 40 38"/>
+        <line x1="24" y1="20" x2="24" y2="42"/>
+      </svg>
+      <h3 class="card-title">Hatha Yoga</h3>
+      <p class="card-desc">Classical postures and breathwork practised at a steady, meditative pace. Ideal for those seeking balance, strength, and inner clarity.</p>
+      <span class="card-tag">60 min · All levels</span>
+    </div>
+
+    <div class="card reveal">
+      <svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+        <ellipse cx="24" cy="24" rx="18" ry="10"/>
+        <ellipse cx="24" cy="24" rx="10" ry="18"/>
+        <circle cx="24" cy="24" r="3"/>
+      </svg>
+      <h3 class="card-title">Pranayama & Meditation</h3>
+      <p class="card-desc">Dedicated sessions on breathwork, nadi shodhana, and silent sitting. A practice to calm the nervous system and cultivate awareness.</p>
+      <span class="card-tag">45 min · Beginner-friendly</span>
+    </div>
+
+    <div class="card reveal">
+      <svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M8 32 Q14 20 24 18 Q34 20 40 32"/>
+        <path d="M16 40 Q20 28 24 26 Q28 28 32 40"/>
+        <line x1="24" y1="8" x2="24" y2="18"/>
+        <line x1="14" y1="12" x2="20" y2="16"/>
+        <line x1="34" y1="12" x2="28" y2="16"/>
+      </svg>
+      <h3 class="card-title">Yin Yoga</h3>
+      <p class="card-desc">Long-held floor postures targeting deep connective tissue. A slow, restoring practice for those who need release, rest, and grounding.</p>
+      <span class="card-tag">75 min · Restorative</span>
+    </div>
+
+    <div class="card reveal">
+      <svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+        <circle cx="24" cy="24" r="16"/>
+        <path d="M16 24 Q20 16 24 20 Q28 16 32 24"/>
+        <line x1="24" y1="8" x2="24" y2="12"/>
+        <line x1="24" y1="36" x2="24" y2="40"/>
+      </svg>
+      <h3 class="card-title">Private Sessions</h3>
+      <p class="card-desc">One-on-one classes tailored entirely to your body, goals, and availability. Conducted at your home or at my studio in South Kolkata.</p>
+      <span class="card-tag">60–90 min · By appointment</span>
+    </div>
+
+    <div class="card reveal">
+      <svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+        <rect x="10" y="14" width="28" height="22" rx="2"/>
+        <line x1="10" y1="20" x2="38" y2="20"/>
+        <line x1="18" y1="8" x2="18" y2="14"/>
+        <line x1="30" y1="8" x2="30" y2="14"/>
+        <line x1="17" y1="28" x2="22" y2="28"/>
+        <line x1="26" y1="28" x2="31" y2="28"/>
+      </svg>
+      <h3 class="card-title">Corporate Wellness</h3>
+      <p class="card-desc">Structured programmes for offices in Kolkata — desk yoga, chair stretching, and mindfulness workshops for teams of any size.</p>
+      <span class="card-tag">Group · On-site</span>
+    </div>
+
+    <div class="card reveal">
+      <svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M24 8 L28 18 L40 18 L30 26 L34 38 L24 30 L14 38 L18 26 L8 18 L20 18 Z"/>
+      </svg>
+      <h3 class="card-title">Weekend Workshops</h3>
+      <p class="card-desc">Monthly deep-dives into specific themes — chakras, Ayurveda basics, mantra, and seasonal practices rooted in the Bengali calendar.</p>
+      <span class="card-tag">3 hrs · Monthly</span>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+  <div class="reveal">
+    <p class="section-label">Weekly Schedule</p>
+    <h2 class="section-title">Join a session</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="schedule-grid reveal">
+    <div class="schedule-row">
+      <span class="s-day">Monday</span>
+      <span class="s-class">Hatha Yoga</span>
+      <span class="s-time">7:00 – 8:00 AM</span>
+    </div>
+    <div class="schedule-row">
+      <span class="s-day">Monday</span>
+      <span class="s-class">Pranayama</span>
+      <span class="s-time">6:30 – 7:15 PM</span>
+    </div>
+    <div class="schedule-row">
+      <span class="s-day">Wednesday</span>
+      <span class="s-class">Hatha Yoga</span>
+      <span class="s-time">7:00 – 8:00 AM</span>
+    </div>
+    <div class="schedule-row">
+      <span class="s-day">Wednesday</span>
+      <span class="s-class">Yin Yoga</span>
+      <span class="s-time">7:00 – 8:15 PM</span>
+    </div>
+    <div class="schedule-row">
+      <span class="s-day">Friday</span>
+      <span class="s-class">Hatha Yoga</span>
+      <span class="s-time">7:00 – 8:00 AM</span>
+    </div>
+    <div class="schedule-row">
+      <span class="s-day">Friday</span>
+      <span class="s-class">Meditation</span>
+      <span class="s-time">6:30 – 7:15 PM</span>
+    </div>
+    <div class="schedule-row">
+      <span class="s-day">Saturday</span>
+      <span class="s-class">Hatha + Pranayama</span>
+      <span class="s-time">8:00 – 9:30 AM</span>
+    </div>
+    <div class="schedule-row">
+      <span class="s-day">Sunday</span>
+      <span class="s-class">Yin & Restore</span>
+      <span class="s-time">9:00 – 10:15 AM</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="reveal">
+    <p class="section-label">Student Stories</p>
+    <h2 class="section-title">Words from the community</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="testimonials-grid">
+    <div class="tcard reveal">
+      <p class="tcard-text">Ananya's classes brought me back to myself after a particularly exhausting year. Her voice is calm, her instructions precise, and the space she creates is genuinely sacred.</p>
+      <div class="tcard-author">Priya Chatterjee</div>
+      <div class="tcard-loc">Ballygunge, Kolkata</div>
+    </div>
+    <div class="tcard reveal">
+      <p class="tcard-text">I had never practised yoga before joining Ananya's Saturday class. Within three months my posture, sleep, and anxiety had all improved dramatically. I am deeply grateful.</p>
+      <div class="tcard-author">Rohan Ghosh</div>
+      <div class="tcard-loc">Salt Lake, Kolkata</div>
+    </div>
+    <div class="tcard reveal">
+      <p class="tcard-text">The corporate session she ran for our team was exceptional. Professional, engaging, and genuinely useful. Several colleagues have since joined her regular classes.</p>
+      <div class="tcard-author">Meera Sengupta</div>
+      <div class="tcard-loc">Park Street, Kolkata</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info reveal">
+    <p class="section-label">Connect</p>
+    <h2 class="section-title">Begin your practice today</h2>
+    <div class="divider"></div>
+    <p>
+      Whether you have questions about a class, want to arrange a private session, 
+      or simply wish to say hello — I would love to hear from you. I teach from 
+      my studio in Hindustan Park and also travel to students across South Kolkata.
+    </p>
+    <ul class="contact-details">
+      <li><strong>Studio</strong> 14/2 Hindustan Park, Gariahat, Kolkata 700029</li>
+      <li><strong>Phone</strong> +91 98300 00000</li>
+      <li><strong>Email</strong> ananya@yogakolkata.in</li>
+      <li><strong>Hours</strong> Mon–Sat, 6 AM – 8 PM</li>
+      <li><strong>Languages</strong> English · বাংলা</li>
+    </ul>
+  </div>
+
+  <div class="contact-form reveal">
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" placeholder="Priya"/>
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" placeholder="Chatterjee"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" placeholder="priya@email.com"/>
+    </div>
+    <div class="form-group">
+      <label>Phone</label>
+      <input type="tel" placeholder="+91 98300 00000"/>
+    </div>
+    <div class="form-group">
+      <label>I am interested in</label>
+      <select>
+        <option value="">Select a class or service</option>
+        <option>Hatha Yoga — Group</option>
+        <option>Pranayama & Meditation</option>
+        <option>Yin Yoga</option>
+        <option>Private Sessions</option>
+        <option>Corporate Wellness</option>
+        <option>Weekend Workshops</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Tell me a little about your practice or what you are looking for..."></textarea>
+    </div>
+    <button class="form-submit">Send Message →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">Ananya Bose</div>
+    <div class="footer-copy">© 2026 · Kolkata, West Bengal · All rights reserved</div>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#offerings">Offerings</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth nav highlight
+  const sections = document.querySelectorAll('section[id], footer');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--clay)' : '';
+    });
+  });
+
+  // Form submit mock
+  document.querySelector('.form-submit').addEventListener('click', function() {
+    this.textContent = 'Message Sent ✓';
+    this.style.background = 'var(--moss)';
+    setTimeout(() => {
+      this.textContent = 'Send Message →';
+      this.style.background = '';
+    }, 3000);
+  });
+</script>
+</body>
+</html>
